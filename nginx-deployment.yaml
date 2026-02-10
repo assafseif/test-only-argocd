@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-argocd
+  labels:
+    app: nginx-argocd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-argocd
+  template:
+    metadata:
+      labels:
+        app: nginx-argocd
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+
